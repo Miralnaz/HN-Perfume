@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HN Fragrances | Elegant Scents</title>
+    <!-- Tailwind for Layout and Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --emerald: #002316;
+            --gold: #D4AF37;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .luxury-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-emerald { background-color: var(--emerald); }
+        .text-gold { color: var(--gold); }
+        .border-gold { border-color: var(--gold); }
+        .btn-gold { 
+            background-color: var(--gold); 
+            color: var(--emerald);
+            transition: 0.3s;
+        }
+        .btn-gold:hover {
+            background-color: #bfa030;
+            transform: scale(1.05);
+        }
+        .glass-nav {
+            background: rgba(0, 35, 22, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        /* Logo Styling to match the bottle/box vibe */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            color: var(--gold);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="glass-nav text-white sticky top-0 z-50 p-4 shadow-xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="brand-logo cursor-pointer" onclick="showSection('home')">
+                <div class="logo-icon text-xl">HN</div>
+                <h1 class="luxury-font text-2xl tracking-widest text-gold hidden sm:block">FRAGRANCES</h1>
+            </div>
+            <div class="flex gap-6 items-center">
+                <button onclick="showSection('home')" class="hover:text-gold transition text-sm font-semibold">Home</button>
+                <button onclick="showSection('shop')" class="hover:text-gold transition text-sm font-semibold">Shop</button>
+                <!-- Admin button hidden visually but accessible -->
+                <button onclick="checkAdminAccess()" class="hover:text-gold transition text-[10px] opacity-40">Portal</button>
+                <div class="relative cursor-pointer" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-emerald text-[10px] font-bold px-1.5 rounded-full">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Password Modal -->
+    <div id="password-modal" class="fixed inset-0 bg-black/80 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-xl max-w-sm w-full text-center shadow-2xl">
+            <h3 class="luxury-font text-2xl mb-4 text-emerald">Hamza's Brand</h3>
+            <p class="text-sm mb-6 text-slate-500 font-medium">Restricted Access. Please enter the secure key.</p>
+            <input type="password" id="admin-password-input" class="w-full p-3 border rounded mb-4 text-center focus:ring-2 focus:ring-gold outline-none" placeholder="••••••••">
+            <div class="flex gap-2">
+                <button onclick="closePasswordModal()" class="flex-1 border p-3 rounded hover:bg-slate-100">Back</button>
+                <button onclick="verifyPassword()" class="flex-1 btn-gold p-3 rounded font-bold">Access</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Selector Modal -->
+    <div id="whatsapp-modal" class="fixed inset-0 bg-black/60 z-[110] hidden flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-xl max-w-sm w-full text-center shadow-2xl">
+            <h3 class="luxury-font text-xl mb-4 text-emerald">Contact Us</h3>
+            <p class="text-sm mb-6 text-slate-500">Choose a WhatsApp number to place your order:</p>
+            <div class="space-y-3">
+                <button onclick="confirmOrder('03120220244')" class="w-full border-2 border-emerald p-3 rounded-lg hover:bg-emerald hover:text-white transition font-bold text-emerald">0312-0220244</button>
+                <button onclick="confirmOrder('03132607073')" class="w-full border-2 border-emerald p-3 rounded-lg hover:bg-emerald hover:text-white transition font-bold text-emerald">0313-2607073</button>
+            </div>
+            <button onclick="document.getElementById('whatsapp-modal').classList.add('hidden')" class="mt-4 text-xs text-slate-400 underline">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home-section" class="section">
+        <div class="relative h-[75vh] flex items-center justify-center text-center text-white bg-emerald overflow-hidden">
+            <div class="absolute inset-0 opacity-50">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=1600" class="w-full h-full object-cover">
+            </div>
+            <div class="relative z-10 px-4">
+                <h2 class="luxury-font text-5xl md:text-7xl mb-4 tracking-tight">Luxury Redefined</h2>
+                <p class="text-lg md:text-xl mb-10 font-light tracking-widest text-gold/80 italic">Hamza's Brand Signature Series</p>
+                <button onclick="showSection('shop')" class="btn-gold px-12 py-4 rounded-full font-bold uppercase tracking-[0.2em] text-xs">Shop The Collection</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop-section" class="section py-16 container mx-auto px-4 hidden">
+        <h2 class="luxury-font text-4xl text-center mb-4 text-emerald">Our Essence</h2>
+        <p class="text-center text-slate-400 mb-12 text-sm tracking-widest uppercase">Curated by Hamza's Brand</p>
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <!-- Products loaded here -->
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin-section" class="section py-16 container mx-auto px-4 hidden">
+        <div class="max-w-3xl mx-auto bg-white p-10 rounded-2xl shadow-2xl border-t-8 border-gold">
+            <div class="flex justify-between items-start mb-10">
+                <div>
+                    <h2 class="luxury-font text-3xl text-emerald">Welcome to Hamza's Brand</h2>
+                    <p class="text-xs text-gold uppercase tracking-widest mt-1">Global Inventory Controller</p>
+                </div>
+                <button onclick="logoutAdmin()" class="bg-red-50 text-red-500 px-4 py-2 rounded-lg text-xs font-bold hover:bg-red-100 transition">SECURE LOGOUT</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Form -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-xs text-slate-500 uppercase tracking-widest border-b pb-2">New Entry</h3>
+                    <input type="text" id="admin-name" placeholder="Fragrance Name" class="w-full p-3 bg-slate-50 border rounded-lg outline-none focus:border-gold">
+                    <input type="number" id="admin-price" placeholder="Retail Price (PKR)" class="w-full p-3 bg-slate-50 border rounded-lg outline-none focus:border-gold">
+                    <input type="text" id="admin-img" placeholder="Image URL" class="w-full p-3 bg-slate-50 border rounded-lg outline-none focus:border-gold">
+                    <textarea id="admin-desc" placeholder="Notes (Top, Heart, Base)" class="w-full p-3 bg-slate-50 border rounded-lg outline-none focus:border-gold h-24"></textarea>
+                    <button onclick="addProduct()" class="w-full btn-gold py-4 rounded-lg font-bold uppercase tracking-widest text-sm shadow-lg">Push to Storefront</button>
+                </div>
+
+                <!-- List -->
+                <div>
+                    <h3 class="font-bold text-xs text-slate-500 uppercase tracking-widest border-b pb-2 mb-4">Live Inventory</h3>
+                    <div id="admin-inventory" class="space-y-3 max-h-[400px] overflow-y-auto pr-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-8 border-b pb-4">
+            <h3 class="luxury-font text-2xl text-emerald">Bag</h3>
+            <button onclick="toggleCart()" class="text-2xl hover:text-gold">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto space-y-4">
+            <!-- Cart items -->
+        </div>
+        <div class="border-t pt-6 mt-4">
+            <div class="flex justify-between text-xl font-bold mb-6">
+                <span class="text-slate-400 font-light">Total</span>
+                <span class="text-emerald">Rs. <span id="cart-total">0</span></span>
+            </div>
+            <button onclick="openWhatsAppSelector()" class="w-full bg-emerald text-gold py-4 rounded-full font-bold tracking-[0.2em] text-xs hover:bg-black transition shadow-xl">
+                ORDER VIA WHATSAPP
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-emerald text-white py-16 mt-20">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex flex-col items-center mb-4">
+                <div class="logo-icon text-3xl mb-2 w-16 h-16">HN</div>
+                <h2 class="luxury-font text-4xl text-gold tracking-widest uppercase">HN FRAGRANCES</h2>
+            </div>
+            <p class="opacity-50 mb-10 font-light text-sm uppercase tracking-[0.3em]">Hamza's Brand Signature</p>
+            <div class="flex justify-center gap-8 text-2xl text-gold/60 mb-12">
+                <i class="fa-brands fa-instagram cursor-pointer hover:text-gold transition"></i>
+                <i class="fa-brands fa-facebook cursor-pointer hover:text-gold transition"></i>
+                <i class="fa-brands fa-whatsapp cursor-pointer hover:text-gold transition"></i>
+            </div>
+            <div class="border-t border-white/5 pt-8 max-w-sm mx-auto space-y-2">
+                <p class="text-[10px] uppercase opacity-30 tracking-[0.4em]">Official Hamza's Brand Distribution</p>
+                <p class="text-[11px] font-bold text-gold/50">0312-0220244 | 0313-2607073</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Store
+        let products = [
+            { id: 1, name: 'Office Royale', price: 4500, img: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=400', desc: 'Professional, Citrus, Woody.' },
+            { id: 2, name: 'Midnight Oud', price: 5500, img: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=400', desc: 'Smoky, Leathery, Oriental.' }
+        ];
+
+        let cart = [];
+        const ADMIN_PASSWORD = "M@hi*$*"; 
+        let isAdminAuthenticated = false;
+
+        // Navigation
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`${id}-section`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Security Functions
+        function checkAdminAccess() {
+            if (isAdminAuthenticated) {
+                showSection('admin');
+            } else {
+                document.getElementById('password-modal').classList.remove('hidden');
+            }
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+            document.getElementById('admin-password-input').value = '';
+        }
+
+        function verifyPassword() {
+            const input = document.getElementById('admin-password-input').value;
+            if (input === ADMIN_PASSWORD) {
+                isAdminAuthenticated = true;
+                closePasswordModal();
+                showSection('admin');
+            } else {
+                alert("Access Denied. Invalid Authorization Code.");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            showSection('home');
+            alert("Dashboard secured. Redirecting to storefront.");
+        }
+
+        // Render Shop
+        function renderShop() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm group border hover:border-gold transition-all duration-500">
+                    <div class="h-72 overflow-hidden relative bg-slate-100">
+                        <div class="absolute inset-0 bg-emerald/10 opacity-0 group-hover:opacity-100 transition duration-500 z-10"></div>
+                        <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="luxury-font text-xl mb-1 text-emerald font-semibold">${p.name}</h3>
+                        <p class="text-[10px] text-slate-400 mb-6 uppercase tracking-[0.15em] font-bold">Hamza's Brand Collection</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-emerald tracking-tight">Rs. ${p.price}</span>
+                            <button onclick="addToCart(${p.id})" class="btn-gold px-5 py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-widest shadow-md">Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Render Admin Inventory
+            const inv = document.getElementById('admin-inventory');
+            inv.innerHTML = products.map(p => `
+                <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.img}" class="w-8 h-8 rounded-full object-cover">
+                        <div>
+                            <p class="font-bold text-emerald leading-tight">${p.name}</p>
+                            <p class="text-[10px] text-gold uppercase">PKR ${p.price}</p>
+                        </div>
+                    </div>
+                    <button onclick="deleteProduct(${p.id})" class="text-red-400 hover:text-red-600 p-2 transition"><i class="fa-solid fa-circle-minus"></i></button>
+                </div>
+            `).join('');
+        }
+
+        // Cart Logic
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            if(!document.getElementById('cart-sidebar').classList.contains('translate-x-0')) {
+                toggleCart();
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartList = document.getElementById('cart-items');
+            const totalDisplay = document.getElementById('cart-total');
+            
+            let total = 0;
+            cartList.innerHTML = cart.map((item, index) => {
+                total += parseInt(item.price);
+                return `
+                    <div class="flex items-center gap-4 py-4 border-b border-slate-50">
+                        <img src="${item.img}" class="w-16 h-16 object-cover rounded-lg shadow-sm">
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-bold text-emerald uppercase tracking-tight">${item.name}</h4>
+                            <p class="text-xs text-gold font-medium">Rs. ${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-slate-300 hover:text-red-500 px-2 text-xl">&times;</button>
+                    </div>
+                `;
+            }).join('');
+            
+            totalDisplay.innerText = total;
+        }
+
+        // Admin Actions
+        function addProduct() {
+            const name = document.getElementById('admin-name').value;
+            const price = document.getElementById('admin-price').value;
+            const img = document.getElementById('admin-img').value || 'https://via.placeholder.com/400x400?text=Fragrance';
+            const desc = document.getElementById('admin-desc').value;
+
+            if(name && price) {
+                products.push({ id: Date.now(), name, price: parseInt(price), img, desc });
+                renderShop();
+                alert("Update Successful. Storefront synchronized.");
+                document.getElementById('admin-name').value = '';
+                document.getElementById('admin-price').value = '';
+                document.getElementById('admin-img').value = '';
+                document.getElementById('admin-desc').value = '';
+            } else {
+                alert("Missing Data. Name and Price are required for entry.");
+            }
+        }
+
+        function deleteProduct(id) {
+            if(confirm("Confirm removal of this signature item from the collection?")) {
+                products = products.filter(p => p.id !== id);
+                renderShop();
+            }
+        }
+
+        // Checkout via WhatsApp
+        function openWhatsAppSelector() {
+            if(cart.length === 0) return alert("Select items to proceed.");
+            document.getElementById('whatsapp-modal').classList.remove('hidden');
+        }
+
+        function confirmOrder(number) {
+            let total = cart.reduce((acc, item) => acc + parseInt(item.price), 0);
+            let message = "🛍️ *HAMZA'S BRAND - NEW ORDER* 🛍️\n\n";
+            message += "*Requested Items:*\n";
+            
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} - Rs. ${item.price}\n`;
+            });
+
+            message += `\n*VALUATION:* Rs. ${total}\n`;
+            message += "----------------------------\n";
+            message += "Please process this request for delivery.";
+
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/${number}?text=${encoded}`);
+            document.getElementById('whatsapp-modal').classList.add('hidden');
+        }
+
+        // Initialize
+        window.onload = () => {
+            renderShop();
+            showSection('home');
+        };
+    </script>
+</body>
+</html>
